@@ -12,16 +12,23 @@ numbers.forEach(btn => btn.addEventListener("click", () => {
 	display.textContent = current;
 }));
 
-operators.forEach(opertor => opertor.addEventListener("click", () => {
+operators.forEach(operator => operator.addEventListener("click", () => {
 	let lastSym = current.at(-1);
-	let currentSym = opertor.dataset.value;
+	let currentSym = operator.dataset.value;
 
-	if(current === "" && currentSym !== "-") return;
-	if(isOperator(lastSym) && currentSym !== "-") {
-		current = current.slice(0, -1);
+	if(current === "" && currentSym == "-") {
+		current += currentSym;
+	} 
+
+	if(currentSym !== "" && !isOperator(lastSym)) {
+		current += currentSym;
 	}
 
-	current += opertor.dataset.value;
+	if(isOperator(lastSym) && currentSym !== "-") {
+		current = current.slice(0, -1);
+		current += currentSym;
+	} 
+
 	display.textContent = current;
 }));
 
@@ -36,6 +43,7 @@ del.addEventListener("click", () => {
 })
 
 equals.addEventListener("click", () => {
+	
 	let lastSym = current.at(-1);
 
 	if(isOperator(lastSym)) {
@@ -46,8 +54,8 @@ equals.addEventListener("click", () => {
 	console.log(tokens);
 });
 
-let mathOperations = (firsArg, secondArg, operator) => {
-	let firstNum = parseFloat(firsArg);
+const mathOperations = (firstArg, secondArg, operator) => {
+	let firstNum = parseFloat(firstArg);
 	let secondNum = parseFloat(secondArg);
 	let result = 0;
 
@@ -73,7 +81,7 @@ let mathOperations = (firsArg, secondArg, operator) => {
 	return result;
 }
 
-let getTokens = () => {
+const getTokens = () => {
 	let num = "";
 	let tokens = [];
 
@@ -94,8 +102,9 @@ let getTokens = () => {
 	return tokens;
 }
 
-let isOperator = (char) => {
-	return "/*-+".includes(char);
+const isOperator = (symbol) => {
+	return "/*-+".includes(symbol);
 }
 
-//console.log(mathOperations("5", "2", "/"));
+
+console.log(mathOperations("5", "2", "+"));
