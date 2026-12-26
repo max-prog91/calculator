@@ -16,15 +16,17 @@ operators.forEach(operator => operator.addEventListener("click", () => {
 	let lastSym = current.at(-1);
 	let currentSym = operator.dataset.value;
 
-	if(current === "" && currentSym == "-") {
+	if (current === "" ) {
+		if (currentSym === "-")
+		current = currentSym;
+	} else 	if(!isOperator(lastSym)) {
 		current += currentSym;
-	} 
-
-	if(!isOperator(lastSym)) {
-		current += currentSym;
-	} else {
-		current = current.slice(0, -1);
-		current += currentSym;
+	} else if (currentSym === '-') {
+		if (lastSym !== "-") current += currentSym;
+	} else  {
+		const pervSymCheck = lastSym === "-" && isOperator(current.at(-2));
+		current = current.slice(0, pervSymCheck ? -2 : -1);
+		if (current !== "") current += currentSym;
 	}
 
 	display.textContent = current;
