@@ -20,14 +20,12 @@ operators.forEach(operator => operator.addEventListener("click", () => {
 		current += currentSym;
 	} 
 
-	if(currentSym !== "" && !isOperator(lastSym)) {
+	if(!isOperator(lastSym)) {
 		current += currentSym;
-	}
-
-	if(isOperator(lastSym) && currentSym !== "-") {
+	} else {
 		current = current.slice(0, -1);
 		current += currentSym;
-	} 
+	}
 
 	display.textContent = current;
 }));
